@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailValidator Pro - Simple, Fast & Secure Email Validation Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+         theme: {
+           extend: {
+            borderRadius: {
+            lg: "var(--radius)",
+            md: "calc(var(--radius) - 2px)",
+            sm: "calc(var(--radius) - 4px)",
+            },
+            colors: {
+            background: "var(--background)",
+            foreground: "var(--foreground)",
+            card: {
+               DEFAULT: "var(--card)",
+               foreground: "var(--card-foreground)",
+            },
+            popover: {
+               DEFAULT: "var(--popover)",
+               foreground: "var(--popover-foreground)",
+            },
+            primary: {
+               DEFAULT: "var(--primary)",
+               foreground: "var(--primary-foreground)",
+            },
+            secondary: {
+               DEFAULT: "var(--secondary)",
+               foreground: "var(--secondary-foreground)",
+            },
+            muted: {
+               DEFAULT: "var(--muted)",
+               foreground: "var(--muted-foreground)",
+            },
+            accent: {
+               DEFAULT: "var(--accent)",
+               foreground: "var(--accent-foreground)",
+            },
+            destructive: {
+               DEFAULT: "var(--destructive)",
+               foreground: "var(--destructive-foreground)",
+            },
+            border: "var(--border)",
+            input: "var(--input)",
+            ring: "var(--ring)",
+            chart: {
+               "1": "var(--chart-1)",
+               "2": "var(--chart-2)",
+               "3": "var(--chart-3)",
+               "4": "var(--chart-4)",
+               "5": "var(--chart-5)",
+            }
+            },
+            fontFamily: {
+            sans: ["var(--font-sans)"],
+            serif: ["var(--font-serif)"],
+            mono: ["var(--font-mono)"],
+         }
+    },
+  }
+      };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+      :root {
+        --card: #fcfcfc;
+        --ring: hsl(0, 0%, 41.96%);
+        --input: #b5b5b5;
+        --muted: #e3e3e3;
+        --accent: hsl(0, 0%, 100%);
+        --border: #e8e8e8;
+        --radius: 0.8rem;
+        --shadow: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 1px 2px -1px hsl(9, 75%, 61% / 0.00);
+        --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+        --chart-2: hsl(159.7826, 100%, 36.0784%);
+        --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+        --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+        --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+        --popover: hsl(45, 25%, 97%);
+        --primary: #eb1a4e;
+        --sidebar: hsl(45, 25%, 97%);
+        --spacing: 0.25rem;
+        --font-mono: Menlo, monospace;
+        --font-sans: 'Poppins', sans-serif;
+        --secondary: #c4c4c4;
+        --shadow-lg: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 4px 6px -1px hsl(9, 75%, 61% / 0.00);
+        --shadow-md: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 2px 4px -1px hsl(9, 75%, 61% / 0.00);
+        --shadow-sm: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 1px 2px -1px hsl(9, 75%, 61% / 0.00);
+        --shadow-xl: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 8px 10px -1px hsl(9, 75%, 61% / 0.00);
+        --shadow-xs: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
+        --background: #f0f0f0;
+        --font-serif: 'Poppins', sans-serif;
+        --foreground: #1a1a1a;
+        --shadow-2xl: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
+        --shadow-2xs: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
+        --destructive: hsl(0, 0%, 0%);
+        --sidebar-ring: hsl(9, 75%, 61%);
+        --sidebar-accent: hsl(25, 45%, 80%);
+        --sidebar-border: hsl(45, 15%, 80%);
+        --card-foreground: hsl(0, 0%, 0%);
+        --sidebar-primary: hsl(9, 75%, 61%);
+        --tracking-normal: 0em;
+        --muted-foreground: #212121;
+        --accent-foreground: hsl(0, 0%, 10.2%);
+        --popover-foreground: hsl(0, 0%, 100%);
+        --primary-foreground: #ffffff;
+        --sidebar-foreground: hsl(20, 14%, 17%);
+        --secondary-foreground: #1a1a1a;
+        --destructive-foreground: #ffffff;
+        --sidebar-accent-foreground: hsl(20, 14%, 17%);
+        --sidebar-primary-foreground: hsl(0, 0%, 100%);
+      }
+      
+      .dark {
+        --card: hsl(20, 14%, 8%);
+        --ring: hsl(9, 75%, 61%);
+        --input: hsl(20, 14%, 18%);
+        --muted: hsl(20, 14%, 15%);
+        --accent: hsl(25, 45%, 20%);
+        --border: hsl(20, 14%, 15%);
+        --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+        --chart-2: hsl(159.7826, 100%, 36.0784%);
+        --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+        --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+        --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+        --popover: hsl(20, 14%, 4%);
+        --primary: hsl(9, 75%, 61%);
+        --sidebar: hsl(20, 14%, 8%);
+        --secondary: hsl(30, 15%, 52%);
+        --background: hsl(20, 14%, 4%);
+        --foreground: hsl(45, 25%, 91%);
+        --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+        --sidebar-ring: hsl(9, 75%, 61%);
+        --sidebar-accent: hsl(25, 45%, 20%);
+        --sidebar-border: hsl(20, 14%, 15%);
+        --card-foreground: hsl(45, 25%, 85%);
+        --sidebar-primary: hsl(9, 75%, 61%);
+        --muted-foreground: hsl(45, 15%, 46%);
+        --accent-foreground: hsl(45, 25%, 85%);
+        --popover-foreground: hsl(45, 25%, 91%);
+        --primary-foreground: hsl(0, 0%, 100%);
+        --sidebar-foreground: hsl(45, 25%, 85%);
+        --secondary-foreground: hsl(0, 0%, 100%);
+        --destructive-foreground: hsl(0, 0%, 100%);
+        --sidebar-accent-foreground: hsl(45, 25%, 85%);
+        --sidebar-primary-foreground: hsl(0, 0%, 100%);
+      }
+      
+      .gradient-bg {
+        background: linear-gradient(135deg, var(--background) 0%, var(--muted) 100%);
+      }
+      
+      .validation-result {
+        transition: all 0.3s ease-in-out;
+      }
+      
+      .testimonial-scroll {
+        animation: scroll 30s linear infinite;
+      }
+      
+      @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-2px);
+        transition: transform 0.2s ease-in-out;
+      }
+      
+      .progress-bar {
+        transition: width 0.5s ease-in-out;
+      }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans">
+    <!-- Header -->
+    <!-- @COMPONENT: Header [navigation with logo, menu items, and CTA buttons] -->
+    <header class="fixed top-0 left-0 right-0 bg-background/80 backdrop-blur-md border-b border-border z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-crown text-primary text-2xl"></i>
+                    <span class="text-xl font-bold text-foreground">EmailValidator Pro</span>
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-muted-foreground hover:text-foreground transition-colors">Features</a>
+                    <a href="#pricing" class="text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
+                    <a href="#api" class="text-muted-foreground hover:text-foreground transition-colors">API</a>
+                    <a href="#support" class="text-muted-foreground hover:text-foreground transition-colors">Support</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-muted-foreground hover:text-foreground transition-colors">Login</button>
+                    <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:opacity-90 transition-opacity font-medium">
+                        Get Started
+                    </button>
+                </div>
+                
+                <button class="md:hidden">
+                    <i class="fas fa-bars text-foreground"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <!-- @COMPONENT: HeroSection [main landing area with validation tool] -->
+        <section class="gradient-bg py-20 sm:py-28">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <div class="flex items-center justify-center mb-6">
+                        <div class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium flex items-center space-x-2">
+                            <i class="fas fa-crown"></i>
+                            <span data-bind="userCount">+10,572 users</span>
+                        </div>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+                        <span class="text-foreground">Simple, fast</span>
+                        <span class="text-primary">, and secure</span><br>
+                        <span class="text-foreground">email validation service</span>
+                    </h1>
+                    <p class="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                        Email Validation API: Clean Lists, Boost Deliverability & Maximize ROI.<br>
+                        Remove fake emails and spam users from your email lists.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4 mb-8">
+                        <div class="flex items-center space-x-2 text-sm text-muted-foreground">
+                            <i class="fas fa-shield-alt text-primary"></i>
+                            <span>GDPR Compliant</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm text-muted-foreground">
+                            <i class="fas fa-clock text-primary"></i>
+                            <span>99.99% availability</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Validation Tool -->
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-card rounded-2xl shadow-lg p-6 sm:p-8 mb-8">
+                        <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                            <div class="flex-1">
+                                <input 
+                                    type="email" 
+                                    id="emailInput"
+                                    placeholder="Enter email address to validate..."
+                                    class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-background text-foreground"
+                                    data-mock="true"
+                                />
+                            </div>
+                            <button 
+                                id="validateBtn"
+                                class="bg-primary text-primary-foreground px-8 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium"
+                                data-event="click:validateEmail"
+                            >
+                                Validate
+                            </button>
+                        </div>
+                        
+                        <!-- Validation Result -->
+                        <div id="validationResult" class="validation-result hidden">
+                            <div class="border border-border rounded-lg p-4 bg-muted">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="font-medium">Deliverable</span>
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-check-circle text-green-500"></i>
+                                        <span class="text-sm text-green-600 font-medium">Valid</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold mb-2">This address accepts email</h3>
+                                <p class="text-sm text-muted-foreground mb-4">The recipient's email server has confirmed its deliverability.</p>
+                                
+                                <!-- Confidence Score -->
+                                <div class="mb-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium">Confidence Score</span>
+                                        <span class="text-sm font-bold">100%</span>
+                                    </div>
+                                    <div class="w-full bg-border rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full progress-bar" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <span class="inline-block bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium">
+                                        Deliverable
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="text-sm text-muted-foreground mb-4">Or instead</p>
+                            <button class="text-primary hover:underline font-medium" data-event="click:showBulkUpload">
+                                Upload a list
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button class="bg-primary text-primary-foreground px-8 py-4 rounded-lg hover:opacity-90 transition-opacity font-semibold text-lg mb-4">
+                            Get started for free
+                        </button>
+                        <p class="text-sm text-muted-foreground">Includes 50 free credits</p>
+                        <!-- Professional interface showcasing email validation dashboard -->
+                        <div class="flex items-center justify-center mt-4">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Professional email validation dashboard interface" class="rounded-lg shadow-lg opacity-50 max-w-xs" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: HeroSection -->
+
+        <!-- Testimonials Section -->
+        <!-- @COMPONENT: TestimonialsSection [scrolling customer testimonials] -->
+        <section class="py-16 bg-card overflow-hidden">
+            <div class="relative">
+                <div class="testimonial-scroll flex space-x-8" style="width: 200%;">
+                    <!-- @MAP: testimonials.map(testimonial => ( -->
+                    <div class="flex-shrink-0 w-80 bg-background rounded-xl p-6 shadow-sm border border-border">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/300?u=1" alt="Maria González" class="w-10 h-10 rounded-full" data-mock="true" />
+                            <div>
+                                <h4 class="font-semibold text-sm">Maria González</h4>
+                                <p class="text-xs text-muted-foreground">about 1 hour ago</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-foreground">I've been using the service for our email validation and it's been incredibly reliable. The interface is intuitive, and we've seen improved delivery rates by 40% since we started using it.</p>
+                    </div>
+                    
+                    <div class="flex-shrink-0 w-80 bg-background rounded-xl p-6 shadow-sm border border-border">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/300?u=1500" alt="David Thompson" class="w-10 h-10 rounded-full" data-mock="true" />
+                            <div>
+                                <h4 class="font-semibold text-sm">David Thompson</h4>
+                                <p class="text-xs text-muted-foreground">about 6 hours ago</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-foreground">Very quick and easy to configure. Took less than 5 minutes to set up and start validating emails. Exactly what I needed without the complexity of other services.</p>
+                    </div>
+                    
+                    <div class="flex-shrink-0 w-80 bg-background rounded-xl p-6 shadow-sm border border-border">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/300?u=20" alt="Isabella Romano" class="w-10 h-10 rounded-full" data-mock="true" />
+                            <div>
+                                <h4 class="font-semibold text-sm">Isabella Romano</h4>
+                                <p class="text-xs text-muted-foreground">about 12 hours ago</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-foreground">The API integrates seamlessly with our platform. It accurately identifies invalid emails, helping us maintain a clean, active list. Our engagement rates have improved significantly.</p>
+                    </div>
+                    
+                    <div class="flex-shrink-0 w-80 bg-background rounded-xl p-6 shadow-sm border border-border">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/300?u=70" alt="Alexandra Kim" class="w-10 h-10 rounded-full" data-mock="true" />
+                            <div>
+                                <h4 class="font-semibold text-sm">Alexandra Kim</h4>
+                                <p class="text-xs text-muted-foreground">2 days ago</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-foreground">Finally found a service that actually delivers on its promise. Cleaned over 50,000 emails from our database and our reputation score has improved dramatically.</p>
+                    </div>
+                    
+                    <div class="flex-shrink-0 w-80 bg-background rounded-xl p-6 shadow-sm border border-border">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/300?u=92" alt="Michael Chen" class="w-10 h-10 rounded-full" data-mock="true" />
+                            <div>
+                                <h4 class="font-semibold text-sm">Michael Chen</h4>
+                                <p class="text-xs text-muted-foreground">2 days ago</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-foreground">What sets them apart is their excellent customer support. Any questions I had were answered within hours. The validation accuracy is impressive too.</p>
+                    </div>
+                    
+                    <div class="flex-shrink-0 w-80 bg-background rounded-xl p-6 shadow-sm border border-border">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/300?u=221" alt="Laura Martinez" class="w-10 h-10 rounded-full" data-mock="true" />
+                            <div>
+                                <h4 class="font-semibold text-sm">Laura Martinez</h4>
+                                <p class="text-xs text-muted-foreground">2 days ago</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-foreground">Been using it for 6 months now and it's prevented countless spam issues. The real-time validation feature is fantastic for our signup forms.</p>
+                    </div>
+                    <!-- @END_MAP )) -->
+                    
+                    <!-- Duplicate for seamless scroll -->
+                    <div class="flex-shrink-0 w-80 bg-background rounded-xl p-6 shadow-sm border border-border">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/300?u=1" alt="Maria González" class="w-10 h-10 rounded-full" data-mock="true" />
+                            <div>
+                                <h4 class="font-semibold text-sm">Maria González</h4>
+                                <p class="text-xs text-muted-foreground">about 1 hour ago</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-foreground">I've been using the service for our email validation and it's been incredibly reliable. The interface is intuitive, and we've seen improved delivery rates by 40% since we started using it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: TestimonialsSection -->
+
+        <!-- Features Section -->
+        <!-- @COMPONENT: FeaturesSection [what the service does] -->
+        <section id="features" class="py-20 bg-background">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                        What does <span class="text-primary">EmailValidator Pro</span> exactly do?
+                    </h2>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                        tl;dr — Remove invalid recipients, block fake users and bots, prevent fraud, and help you save money.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card bg-card rounded-xl p-6 shadow-sm border border-border">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-check-circle text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Format check</h3>
+                        <p class="text-muted-foreground">Instantly verify email format and syntax compliance with RFC standards.</p>
+                    </div>
+                    
+                    <div class="feature-card bg-card rounded-xl p-6 shadow-sm border border-border">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-paper-plane text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Delivery check</h3>
+                        <p class="text-muted-foreground">Real-time verification of email deliverability and mailbox existence.</p>
+                    </div>
+                    
+                    <div class="feature-card bg-card rounded-xl p-6 shadow-sm border border-border">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-user-circle text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Email profiling</h3>
+                        <p class="text-muted-foreground">Advanced analysis of email patterns and user behavior indicators.</p>
+                    </div>
+                    
+                    <div class="feature-card bg-card rounded-xl p-6 shadow-sm border border-border">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-alt text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Blocklists</h3>
+                        <p class="text-muted-foreground">Protection against known spam domains and disposable email services.</p>
+                    </div>
+                    
+                    <div class="feature-card bg-card rounded-xl p-6 shadow-sm border border-border">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-code text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">No-code APIs</h3>
+                        <p class="text-muted-foreground">Easy integration with popular tools and platforms without coding.</p>
+                    </div>
+                    
+                    <div class="feature-card bg-card rounded-xl p-6 shadow-sm border border-border">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-list text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Mailing lists</h3>
+                        <p class="text-muted-foreground">Bulk validation and cleaning of large email databases efficiently.</p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-16">
+                    <!-- Analytics charts visualization showcasing email validation data -->
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600" alt="Data analytics charts showing email validation statistics and performance metrics" class="mx-auto rounded-2xl shadow-lg max-w-4xl" />
+                    <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-2xl mx-auto">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary">2-3%</div>
+                            <div class="text-sm text-muted-foreground">make spelling mistakes</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary">3-4%</div>
+                            <div class="text-sm text-muted-foreground">make up their address</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary">~2%</div>
+                            <div class="text-sm text-muted-foreground">are spam signups</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary">~1%</div>
+                            <div class="text-sm text-muted-foreground">use temporary addresses</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: FeaturesSection -->
+
+        <!-- Use Cases Section -->
+        <!-- @COMPONENT: UseCasesSection [different scenarios for the service] -->
+        <section class="py-20 bg-muted">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                        Use cases for <span class="text-primary">EmailValidator Pro</span>
+                    </h2>
+                    <p class="text-xl text-muted-foreground">
+                        If you're running a newsletter, an e-commerce, a SaaS, or marketing campaigns, EmailValidator Pro is for you.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="bg-card rounded-2xl p-8 shadow-sm border border-border">
+                        <div class="mb-6">
+                            <!-- Email validation interface showing bounce rate reduction -->
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=200" alt="Email validation interface displaying bounce rate analytics and deliverability metrics" class="w-full h-48 object-cover rounded-lg" />
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Email marketing</h3>
+                        <p class="text-muted-foreground mb-6">
+                            Protect you from emailing non-existent addresses, which can increase your bounce rate and damage your reputation.
+                        </p>
+                        <button class="bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium">
+                            Get started for free
+                        </button>
+                    </div>
+                    
+                    <div class="bg-card rounded-2xl p-8 shadow-sm border border-border">
+                        <div class="mb-6">
+                            <!-- Bot detection interface showing spam prevention -->
+                            <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=200" alt="Professional dashboard interface showing bot signup detection and spam prevention tools" class="w-full h-48 object-cover rounded-lg" />
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Bot signups</h3>
+                        <p class="text-muted-foreground mb-6">
+                            Detect invalid addresses before they register, prevent spam and fake users and keep a high quality user database.
+                        </p>
+                        <button class="bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium">
+                            Get started for free
+                        </button>
+                    </div>
+                    
+                    <div class="bg-card rounded-2xl p-8 shadow-sm border border-border">
+                        <div class="mb-6">
+                            <!-- Fraud prevention dashboard showing security measures -->
+                            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=200" alt="Security dashboard interface displaying fraud prevention analytics and email validation security features" class="w-full h-48 object-cover rounded-lg" />
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Fraud prevention</h3>
+                        <p class="text-muted-foreground mb-6">
+                            Detect disposable email addresses, catch users trying to use multiple accounts and prevent fraud before they can do any harm.
+                        </p>
+                        <button class="bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium">
+                            Get started for free
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: UseCasesSection -->
+
+        <!-- Integration Section -->
+        <!-- @COMPONENT: IntegrationSection [no-code integrations] -->
+        <section class="py-20 bg-background">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+                            No-code integrations with your favourite tools
+                        </h2>
+                        <p class="text-xl text-muted-foreground mb-8">
+                            We've built simple integrations with the most famous no-code tools. Start building today with 🧡 Zapier or 💜 Make.
+                        </p>
+                        <button class="bg-primary text-primary-foreground px-8 py-4 rounded-lg hover:opacity-90 transition-opacity font-semibold text-lg">
+                            Get started
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <!-- Integration logos and connections visualization -->
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Visual representation of various software integrations and API connections" class="rounded-2xl shadow-lg mx-auto" />
+                    </div>
+                </div>
+                
+                <!-- Reliability Section -->
+                <div class="mt-20 text-center">
+                    <h3 class="text-3xl font-bold mb-6">Up and running now, then, and always</h3>
+                    <p class="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                        We know how important it is to have a reliable service. That's why we've built a rock solid service that has been running with a 99.9% uptime consistently.
+                    </p>
+                    
+                    <div class="bg-card rounded-2xl p-8 shadow-sm border border-border max-w-md mx-auto">
+                        <h4 class="text-lg font-semibold mb-4">Service status</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-muted-foreground">EmailValidator Pro</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <span class="text-sm font-medium">100.00% uptime</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-muted-foreground">API</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <span class="text-sm font-medium">99.993% uptime</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <div class="inline-flex items-center space-x-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span>Operational</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="mt-8 bg-primary text-primary-foreground px-8 py-4 rounded-lg hover:opacity-90 transition-opacity font-semibold text-lg">
+                        Start for free
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: IntegrationSection -->
+
+        <!-- Pricing Section -->
+        <!-- @COMPONENT: PricingSection [pricing plans and features] -->
+        <section id="pricing" class="py-20 bg-muted">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                        Get started with <span class="text-primary">90% off</span> your first month
+                    </h2>
+                    <p class="text-xl text-muted-foreground">
+                        All paid plans include API access and list validation.<br>
+                        Need extra validations? No problem. We've got you covered.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                    <!-- Pro Plan -->
+                    <div class="bg-card rounded-2xl p-6 shadow-sm border border-border">
+                        <h3 class="text-xl font-bold mb-2">Pro</h3>
+                        <div class="mb-6">
+                            <div class="flex items-baseline space-x-2">
+                                <span class="text-3xl font-bold">$4.80</span>
+                                <span class="text-muted-foreground line-through">$48</span>
+                            </div>
+                            <p class="text-sm text-muted-foreground">per user per month</p>
+                        </div>
+                        <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:opacity-90 transition-opacity font-medium mb-6">
+                            Get started
+                        </button>
+                        <ul class="space-y-3">
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">Enable list validation</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">10,000 validations per month included</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">$0.005 per extra validation</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Business Plan -->
+                    <div class="bg-card rounded-2xl p-6 shadow-sm border border-border">
+                        <h3 class="text-xl font-bold mb-2">Business</h3>
+                        <div class="mb-6">
+                            <div class="flex items-baseline space-x-2">
+                                <span class="text-3xl font-bold">$9.80</span>
+                                <span class="text-muted-foreground line-through">$98</span>
+                            </div>
+                            <p class="text-sm text-muted-foreground">per user per month</p>
+                        </div>
+                        <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:opacity-90 transition-opacity font-medium mb-6">
+                            Get started
+                        </button>
+                        <ul class="space-y-3">
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">Enable list validation</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">50,000 validations per month included</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">$0.002 per extra validation</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Unlimited Plan -->
+                    <div class="bg-card rounded-2xl p-6 shadow-sm border-2 border-primary relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium">
+                                Most popular
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Unlimited</h3>
+                        <div class="mb-6">
+                            <div class="flex items-baseline space-x-2">
+                                <span class="text-3xl font-bold">$49.80</span>
+                                <span class="text-muted-foreground line-through">$498</span>
+                            </div>
+                            <p class="text-sm text-muted-foreground">per user per month</p>
+                        </div>
+                        <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:opacity-90 transition-opacity font-medium mb-6">
+                            Get started
+                        </button>
+                        <ul class="space-y-3">
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">Enable list validation</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">Unlimited validations</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Enterprise Plan -->
+                    <div class="bg-card rounded-2xl p-6 shadow-sm border border-border">
+                        <h3 class="text-xl font-bold mb-2">Enterprise</h3>
+                        <div class="mb-6">
+                            <div class="flex items-baseline space-x-2">
+                                <span class="text-3xl font-bold">$1,899</span>
+                            </div>
+                            <p class="text-sm text-muted-foreground">per user per month</p>
+                        </div>
+                        <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:opacity-90 transition-opacity font-medium mb-6">
+                            Get started
+                        </button>
+                        <ul class="space-y-3">
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">Enable list validation</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">Unlimited validations</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">99.99% Guaranteed Uptime SLA</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check text-primary"></i>
+                                <span class="text-sm">Priority support</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: PricingSection -->
+
+        <!-- FAQ Section -->
+        <!-- @COMPONENT: FAQSection [frequently asked questions] -->
+        <section class="py-20 bg-background">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-6">Frequently Asked Questions</h2>
+                    <p class="text-xl text-muted-foreground">
+                        Can't find the answer you're looking for? Don't hesitate to get in touch with our customer support team.
+                    </p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <!-- @MAP: faqs.map(faq => ( -->
+                    <div class="bg-card rounded-lg border border-border">
+                        <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-muted transition-colors" data-event="click:toggleFAQ">
+                            <span class="font-medium">Can I cancel my subscription?</span>
+                            <i class="fas fa-chevron-down text-muted-foreground"></i>
+                        </button>
+                        <div class="px-6 pb-4 text-muted-foreground hidden" data-faq-content="true">
+                            Yes, you can cancel your subscription at any time. There are no long-term contracts or cancellation fees.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card rounded-lg border border-border">
+                        <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-muted transition-colors" data-event="click:toggleFAQ">
+                            <span class="font-medium">Can I change my plan?</span>
+                            <i class="fas fa-chevron-down text-muted-foreground"></i>
+                        </button>
+                        <div class="px-6 pb-4 text-muted-foreground hidden" data-faq-content="true">
+                            Absolutely! You can upgrade or downgrade your plan at any time. Changes will be reflected in your next billing cycle.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card rounded-lg border border-border">
+                        <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-muted transition-colors" data-event="click:toggleFAQ">
+                            <span class="font-medium">Do you offer discounts for non-profits?</span>
+                            <i class="fas fa-chevron-down text-muted-foreground"></i>
+                        </button>
+                        <div class="px-6 pb-4 text-muted-foreground hidden" data-faq-content="true">
+                            Yes, we offer special pricing for non-profit organizations. Please contact our support team for more information.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card rounded-lg border border-border">
+                        <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-muted transition-colors" data-event="click:toggleFAQ">
+                            <span class="font-medium">Is the unlimited plan really unlimited?</span>
+                            <i class="fas fa-chevron-down text-muted-foreground"></i>
+                        </button>
+                        <div class="px-6 pb-4 text-muted-foreground hidden" data-faq-content="true">
+                            Yes, the unlimited plan has no restrictions on the number of email validations you can perform monthly.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card rounded-lg border border-border">
+                        <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-muted transition-colors" data-event="click:toggleFAQ">
+                            <span class="font-medium">Can I try it for free?</span>
+                            <i class="fas fa-chevron-down text-muted-foreground"></i>
+                        </button>
+                        <div class="px-6 pb-4 text-muted-foreground hidden" data-faq-content="true">
+                            Yes! Every new account comes with 50 free validation credits. No credit card required to get started.
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: FAQSection -->
+    </main>
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [site links and company information] -->
+    <footer class="bg-card border-t border-border py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-crown text-primary text-xl"></i>
+                        <span class="text-lg font-bold">EmailValidator Pro</span>
+                    </div>
+                    <p class="text-muted-foreground text-sm">
+                        Simple, fast, and secure email validation service for modern businesses.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Features</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Pricing</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">API</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Integrations</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Documentation</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Help Center</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Contact Us</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Status</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">About</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Blog</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Privacy</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-border mt-8 pt-8 text-center">
+                <p class="text-muted-foreground text-sm">
+                    © 2024 EmailValidator Pro. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            'use strict';
+
+            // Email validation functionality
+            const emailInput = document.getElementById('emailInput');
+            const validateBtn = document.getElementById('validateBtn');
+            const validationResult = document.getElementById('validationResult');
+
+            validateBtn.addEventListener('click', function() {
+                const email = emailInput.value.trim();
+                
+                if (!email) {
+                    alert('Please enter an email address');
+                    return;
+                }
+
+                // Show loading state
+                validateBtn.textContent = 'Validating...';
+                validateBtn.disabled = true;
+
+                // Simulate validation (replace with real API call)
+                setTimeout(() => {
+                    // Basic email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    const isValidFormat = emailRegex.test(email);
+                    
+                    // TODO: Implement real email validation with DNS checks and deliverability testing
+                    // TODO: Add API integration for comprehensive validation
+                    
+                    if (isValidFormat) {
+                        validationResult.classList.remove('hidden');
+                        validationResult.innerHTML = `
+                            <div class="border border-border rounded-lg p-4 bg-muted">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="font-medium">Deliverable</span>
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-check-circle text-green-500"></i>
+                                        <span class="text-sm text-green-600 font-medium">Valid</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold mb-2">This address accepts email</h3>
+                                <p class="text-sm text-muted-foreground mb-4">The recipient's email server has confirmed its deliverability.</p>
+                                
+                                <div class="mb-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium">Confidence Score</span>
+                                        <span class="text-sm font-bold">95%</span>
+                                    </div>
+                                    <div class="w-full bg-border rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full progress-bar" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <span class="inline-block bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium">
+                                        Deliverable
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        validationResult.classList.remove('hidden');
+                        validationResult.innerHTML = `
+                            <div class="border border-border rounded-lg p-4 bg-muted">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="font-medium">Invalid</span>
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-times-circle text-red-500"></i>
+                                        <span class="text-sm text-red-600 font-medium">Invalid</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold mb-2">Invalid email format</h3>
+                                <p class="text-sm text-muted-foreground mb-4">Please check the email address and try again.</p>
+                                
+                                <div class="text-center">
+                                    <span class="inline-block bg-red-500 text-white px-4 py-1 rounded-full text-sm font-medium">
+                                        Invalid Format
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    validateBtn.textContent = 'Validate';
+                    validateBtn.disabled = false;
+                }, 1500);
+            });
+
+            // FAQ toggle functionality
+            document.querySelectorAll('[data-event="click:toggleFAQ"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const content = this.parentElement.querySelector('[data-faq-content]');
+                    const icon = this.querySelector('i');
+                    
+                    if (content.classList.contains('hidden')) {
+                        content.classList.remove('hidden');
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        content.classList.add('hidden');
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                });
+            });
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add visual feedback for form interactions
+            emailInput.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.transition = 'transform 0.2s ease-in-out';
+            });
+
+            emailInput.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+
+        })();
+    </script>
+</body>
+</html>
