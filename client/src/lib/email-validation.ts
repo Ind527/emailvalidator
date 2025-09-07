@@ -19,12 +19,23 @@ export interface EmailValidationResult {
 const disposableDomains = new Set([
   '10minutemail.com', 'tempmail.org', 'guerrillamail.com', 'mailinator.com',
   'throwaway.email', 'temp-mail.org', 'getairmail.com', 'fakeinbox.com',
-  'maildrop.cc', 'yopmail.com', 'mohmal.com', 'emailondeck.com'
+  'maildrop.cc', 'yopmail.com', 'mohmal.com', 'emailondeck.com',
+  'sharklasers.com', 'grr.la', 'guerrillamailblock.com', 'pokemail.net',
+  'spam4.me', 'bccto.me', 'chacuo.net', 'armyspy.com', 'cuvox.de',
+  'dayrep.com', 'fleckens.hu', 'gustr.com', 'jourrapide.com',
+  'mailmetrash.com', 'superrito.com', 'teleworm.us', 'rhyta.com'
 ]);
 
-// Common catch-all domains (these typically accept all emails)
-const catchAllDomains = new Set([
-  'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com'
+// Common legitimate domains (more reliable)
+const legitimateDomains = new Set([
+  'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com',
+  'icloud.com', 'protonmail.com', 'aol.com', 'mail.com', 'zoho.com'
+]);
+
+// Domains that are known to be problematic or fake
+const problematicDomains = new Set([
+  'test.com', 'example.com', 'example.org', 'example.net',
+  'fake.com', 'invalid.com', 'dummy.com', 'notreal.com'
 ]);
 
 export async function validateEmail(email: string): Promise<EmailValidationResult> {
@@ -58,85 +69,103 @@ export async function validateEmail(email: string): Promise<EmailValidationResul
     return result;
   }
 
-  // 2. Check for disposable domains
-  result.isDisposable = disposableDomains.has(domain.toLowerCase());
-  
-  if (result.isDisposable) {
-    result.result = 'risky';
-    result.confidence = 30;
-    result.details = 'Disposable email address';
+  // 2. Check for problematic domains first
+  if (problematicDomains.has(domain.toLowerCase())) {
+    result.result = 'undeliverable';
+    result.confidence = 5;
+    result.details = 'Domain is known to be fake or invalid';
     return result;
   }
 
-  // 3. Check for catch-all domains
-  result.isCatchAll = catchAllDomains.has(domain.toLowerCase());
+  // 3. Check for disposable domains
+  result.isDisposable = disposableDomains.has(domain.toLowerCase());
+  
+  if (result.isDisposable) {
+    result.result = 'undeliverable';
+    result.confidence = 10;
+    result.details = 'Disposable/temporary email address - not valid for registration';
+    return result;
+  }
 
-  // 4. DNS/MX record validation
+  // 4. Check for legitimate domains
+  const isLegitimate = legitimateDomains.has(domain.toLowerCase());
+  result.isCatchAll = isLegitimate;
+
+  // 5. DNS/MX record validation
   try {
     const mxRecords = await resolveMx(domain);
     result.isDomainValid = mxRecords && mxRecords.length > 0;
     
     if (!result.isDomainValid) {
-      result.details = 'Domain has no mail servers';
-      result.confidence = 10;
+      result.result = 'undeliverable';
+      result.details = 'Domain tidak memiliki mail server - email tidak valid';
+      result.confidence = 5;
       return result;
     }
   } catch (error) {
     result.isDomainValid = false;
-    result.details = 'Domain does not exist';
-    result.confidence = 5;
+    result.result = 'undeliverable';
+    result.details = 'Domain tidak ada atau tidak aktif - email tidak valid';
+    result.confidence = 0;
     return result;
   }
 
-  // 5. Additional validation rules
+  // 6. Additional validation rules
   
   // Check for plus addressing (generally valid)
   const hasPlusAddressing = localPart.includes('+');
   
   // Check for suspicious patterns
   const suspiciousPatterns = [
-    /^(test|admin|info|no-?reply|support)$/i,
+    /^(test|admin|info|no-?reply|support|fake|dummy|invalid)$/i,
     /\d{8,}/, // Long sequences of numbers
     /^[a-z]{1,2}$/i, // Very short local parts
-    /[._-]{3,}/ // Multiple consecutive special characters
+    /[._-]{3,}/, // Multiple consecutive special characters
+    /^(a+|1+|test|admin)\d*$/i // Common test patterns
   ];
   
   const isSuspicious = suspiciousPatterns.some(pattern => pattern.test(localPart));
   
-  // Calculate final result
-  let confidence = 60; // Base confidence for valid syntax and domain
+  // Calculate final result based on domain reputation
+  let confidence = 40; // Lower base confidence
   
-  if (result.isCatchAll) {
-    confidence += 15; // Major providers are generally reliable
+  if (isLegitimate) {
+    confidence += 40; // Major boost for known good providers
+    result.result = 'deliverable';
+    result.details = 'Email valid - domain terpercaya dan aktif';
+  } else {
+    // For unknown domains, be more cautious
+    confidence += 10;
+    result.result = 'risky';
+    result.details = 'Email mungkin valid tapi domain tidak dikenal - perlu verifikasi lebih lanjut';
   }
   
-  if (hasPlusAddressing) {
-    confidence += 10; // Plus addressing suggests legitimate use
+  if (hasPlusAddressing && isLegitimate) {
+    confidence += 10; // Plus addressing on legitimate domains is good
   }
   
   if (isSuspicious) {
-    confidence -= 25;
-    result.result = 'risky';
-  } else {
-    confidence += 20;
-    result.result = 'deliverable';
+    confidence -= 30;
+    result.result = 'undeliverable';
+    result.details = 'Email tidak valid - pola mencurigakan terdeteksi';
   }
   
   // Final confidence calculation
-  confidence = Math.max(5, Math.min(95, confidence));
+  confidence = Math.max(0, Math.min(95, confidence));
   
   result.confidence = confidence;
-  result.isValid = confidence >= 50;
+  result.isValid = confidence >= 60; // Higher threshold for validity
   
-  if (confidence < 50) {
+  // Final result determination
+  if (confidence < 30) {
+    result.result = 'undeliverable';
+    result.details = 'Email tidak valid - confidence rendah';
+  } else if (confidence < 60) {
     result.result = 'risky';
-    result.details = 'Low confidence in deliverability';
-  } else if (confidence >= 80) {
+    result.details = 'Email berisiko - mungkin tidak aktif';
+  } else if (isLegitimate && confidence >= 80) {
     result.result = 'deliverable';
-    result.details = 'High confidence in deliverability';
-  } else {
-    result.result = 'deliverable';
-    result.details = 'Moderate confidence in deliverability';
+    result.details = 'Email valid dan aktif - domain terpercaya';
   }
 
   return result;
