@@ -4,24 +4,24 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 94.12%);
-  --foreground: hsl(0, 0%, 10.2%);
-  --card: hsl(0, 0%, 98.82%);
+  --background: #f0f0f0;
+  --foreground: #1a1a1a;
+  --card: #fcfcfc;
   --card-foreground: hsl(0, 0%, 0%);
   --popover: hsl(45, 25%, 97%);
   --popover-foreground: hsl(0, 0%, 100%);
-  --primary: hsl(342.86, 82.09%, 52.55%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(0, 0%, 76.86%);
-  --secondary-foreground: hsl(0, 0%, 10.2%);
-  --muted: hsl(0, 0%, 89.02%);
-  --muted-foreground: hsl(0, 0%, 12.94%);
+  --primary: #eb1a4e;
+  --primary-foreground: #ffffff;
+  --secondary: #c4c4c4;
+  --secondary-foreground: #1a1a1a;
+  --muted: #e3e3e3;
+  --muted-foreground: #212121;
   --accent: hsl(0, 0%, 100%);
   --accent-foreground: hsl(0, 0%, 10.2%);
   --destructive: hsl(0, 0%, 0%);
-  --destructive-foreground: hsl(0, 0%, 100%);
-  --border: hsl(0, 0%, 90.98%);
-  --input: hsl(0, 0%, 70.98%);
+  --destructive-foreground: #ffffff;
+  --border: #e8e8e8;
+  --input: #b5b5b5;
   --ring: hsl(0, 0%, 41.96%);
   --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
   --chart-2: hsl(159.7826, 100%, 36.0784%);
