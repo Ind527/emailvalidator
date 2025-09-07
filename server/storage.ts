@@ -48,6 +48,7 @@ export class MemStorage implements IStorage {
     const bulk: BulkValidation = { 
       ...insertBulk, 
       id,
+      status: insertBulk.status || 'processing',
       createdAt: new Date(),
       completedAt: null
     };
