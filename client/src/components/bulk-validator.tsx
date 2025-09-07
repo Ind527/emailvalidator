@@ -118,14 +118,14 @@ export default function BulkValidator() {
       // Create a fake change event to reuse validation logic
       const fakeEvent = {
         target: { files: [file] }
-      } as React.ChangeEvent<HTMLInputElement>;
+      } as unknown as React.ChangeEvent<HTMLInputElement>;
       handleFileSelect(fakeEvent);
     }
   };
 
   const getProgressPercentage = () => {
     if (!validationStatus) return 0;
-    return Math.round((validationStatus.processedEmails / validationStatus.totalEmails) * 100);
+    return Math.round(((validationStatus as BulkValidationStatus).processedEmails / (validationStatus as BulkValidationStatus).totalEmails) * 100);
   };
 
   return (
@@ -186,13 +186,13 @@ export default function BulkValidator() {
       </Card>
 
       {/* Validation Status */}
-      {validationStatus && (
+      {validationStatus && (validationStatus as BulkValidationStatus) && (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               <span>Validation Progress</span>
-              <Badge variant={validationStatus.status === 'completed' ? 'default' : 'secondary'}>
-                {validationStatus.status}
+              <Badge variant={(validationStatus as BulkValidationStatus).status === 'completed' ? 'default' : 'secondary'}>
+                {(validationStatus as BulkValidationStatus).status}
               </Badge>
             </CardTitle>
           </CardHeader>
@@ -201,7 +201,7 @@ export default function BulkValidator() {
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium">Progress</span>
                 <span className="text-sm font-bold" data-testid="text-progress">
-                  {validationStatus.processedEmails} / {validationStatus.totalEmails} emails
+                  {(validationStatus as BulkValidationStatus).processedEmails} / {(validationStatus as BulkValidationStatus).totalEmails} emails
                 </span>
               </div>
               <Progress value={getProgressPercentage()} className="h-3" />
@@ -216,7 +216,7 @@ export default function BulkValidator() {
                 <div>
                   <p className="text-sm font-medium">Valid Emails</p>
                   <p className="text-lg font-bold text-green-600" data-testid="text-valid-count">
-                    {validationStatus.validEmails}
+                    {(validationStatus as BulkValidationStatus).validEmails}
                   </p>
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default function BulkValidator() {
                 <div>
                   <p className="text-sm font-medium">Invalid Emails</p>
                   <p className="text-lg font-bold text-red-600" data-testid="text-invalid-count">
-                    {validationStatus.invalidEmails}
+                    {(validationStatus as BulkValidationStatus).invalidEmails}
                   </p>
                 </div>
               </div>
@@ -236,13 +236,13 @@ export default function BulkValidator() {
                 <div>
                   <p className="text-sm font-medium">Risky Emails</p>
                   <p className="text-lg font-bold text-yellow-600" data-testid="text-risky-count">
-                    {validationStatus.riskyEmails}
+                    {(validationStatus as BulkValidationStatus).riskyEmails}
                   </p>
                 </div>
               </div>
             </div>
 
-            {validationStatus.status === 'completed' && (
+            {(validationStatus as BulkValidationStatus).status === 'completed' && (
               <div className="flex justify-center pt-4">
                 <Button className="flex items-center space-x-2" data-testid="button-download">
                   <Download className="w-4 h-4" />

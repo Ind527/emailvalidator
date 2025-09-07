@@ -49,6 +49,10 @@ export class MemStorage implements IStorage {
       ...insertBulk, 
       id,
       status: insertBulk.status || 'processing',
+      processedEmails: insertBulk.processedEmails || 0,
+      validEmails: insertBulk.validEmails || 0,
+      invalidEmails: insertBulk.invalidEmails || 0,
+      riskyEmails: insertBulk.riskyEmails || 0,
       createdAt: new Date(),
       completedAt: null
     };
