@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { ValidationResult } from "./validation-result";
+import { ValidationResult } from "@/components/validation-result";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
